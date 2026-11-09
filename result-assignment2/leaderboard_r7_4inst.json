@@ -1,0 +1,57 @@
+{
+  "resortID": "7",
+  "dayID": "1",
+  "swipesAggregated": 50254,
+  "top": [
+    {
+      "rank": 1,
+      "skierID": "80150",
+      "vertical": 1575
+    },
+    {
+      "rank": 2,
+      "skierID": "24921",
+      "vertical": 1570
+    },
+    {
+      "rank": 3,
+      "skierID": "53927",
+      "vertical": 1370
+    },
+    {
+      "rank": 4,
+      "skierID": "37524",
+      "vertical": 1320
+    },
+    {
+      "rank": 5,
+      "skierID": "79427",
+      "vertical": 1300
+    },
+    {
+      "rank": 6,
+      "skierID": "2668",
+      "vertical": 1290
+    },
+    {
+      "rank": 7,
+      "skierID": "48167",
+      "vertical": 1290
+    },
+    {
+      "rank": 8,
+      "skierID": "60505",
+      "vertical": 1275
+    },
+    {
+      "rank": 9,
+      "skierID": "97682",
+      "vertical": 1275
+    },
+    {
+      "rank": 10,
+      "skierID": "16434",
+      "vertical": 1265
+    }
+  ]
+}

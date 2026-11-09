@@ -20,6 +20,9 @@ public class SwipeSender {
   // Updated by many threads at once, so they must be atomic
   private final AtomicInteger successCount = new AtomicInteger();
   private final AtomicInteger failureCount = new AtomicInteger();
+  // A2: retries are a required client metric (spec: runtime, throughput, failures, retries)
+  private final AtomicInteger retryCount = new AtomicInteger();     // every retry attempt
+  private final AtomicInteger retriedSwipes = new AtomicInteger();  // swipes that needed >= 1 retry
 
   // Part 2: every sender thread adds one SwipeRecord per swipe to this shared queue
   // (Lab 2 Exercise 3, strategy 3: shared collection, single writer at the end)
@@ -38,6 +41,8 @@ public class SwipeSender {
 
   public int getSuccessCount() { return successCount.get(); }
   public int getFailureCount() { return failureCount.get(); }
+  public int getRetryCount() { return retryCount.get(); }
+  public int getRetriedSwipes() { return retriedSwipes.get(); }
 
   // Sends one swipe. Retries up to MAX_RETRIES times with exponential backoff;
   // counts it as failed if every attempt fails.
@@ -62,6 +67,10 @@ public class SwipeSender {
     for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
         if (attempt > 0) {
+          retryCount.incrementAndGet();
+          if (attempt == 1) {
+            retriedSwipes.incrementAndGet();   // first retry of this swipe
+          }
           // exponential backoff before each retry: 50, 100, 200, 400, 800 ms
           Thread.sleep(BASE_BACKOFF_MS << (attempt - 1));
         }

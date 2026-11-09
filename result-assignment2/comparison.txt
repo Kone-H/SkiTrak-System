@@ -1,0 +1,51 @@
+===== 1inst
+Peak queue depth  : 213
+  Avg producer    : 651.0 msg/s (publish)
+  Avg consumer    : 647.4 msg/s (ack)
+Avg lag           : 3.9 ms (mean of 79 non-empty 10 s windows)
+Max lag           : 370 ms
+===== 2inst
+Threads:         32 warmup, then 128 main
+Successful:      500000
+Failed:          0
+Retries:         69  (69 swipes needed at least one retry)
+Total wall time: 994005 ms  (warmup 69197 ms + main 924808 ms)
+Throughput:      503.0 swipes/s
+Reconnections:       0  (Part 3 failover evidence)
+Mean:            239.2 ms
+p99:             1010 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 191)
+  Avg producer    : 503.3 msg/s (publish)
+  Avg consumer    : 503.2 msg/s (ack)
+Avg lag           : 3.0 ms (mean of 99 non-empty 10 s windows)
+Max lag           : 164 ms
+===== 4inst
+Threads:         32 warmup, then 128 main
+Successful:      500000
+Failed:          0
+Retries:         0  (0 swipes needed at least one retry)
+Total wall time: 529730 ms  (warmup 57167 ms + main 472563 ms)
+Throughput:      943.9 swipes/s
+Reconnections:       0  (Part 3 failover evidence)
+Mean:            124.0 ms
+p99:             282 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 229)
+  Avg producer    : 934.6 msg/s (publish)
+  Avg consumer    : 934.6 msg/s (ack)
+Avg lag           : 3.4 ms (mean of 54 non-empty 10 s windows)
+Max lag           : 193 ms
+===== 4inst-1M
+Threads:         32 warmup, then 128 main
+Successful:      999993
+Failed:          7
+Retries:         11910  (8938 swipes needed at least one retry)
+Total wall time: 1698235 ms  (warmup 63474 ms + main 1634761 ms)
+Throughput:      588.8 swipes/s
+Reconnections:       2  (Part 3 failover evidence)
+Mean:            207.5 ms
+p99:             742 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 173)
+  Avg producer    : 586.6 msg/s (publish)
+  Avg consumer    : 584.8 msg/s (ack)
+Avg lag           : 2.6 ms (mean of 170 non-empty 10 s windows)
+Max lag           : 186 ms

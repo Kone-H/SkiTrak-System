@@ -5,7 +5,7 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>cs6650.lab2</groupId>
+  <groupId>cs6650.skitrak</groupId>
   <artifactId>ski-servlet-v2</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>war</packaging>
@@ -16,7 +16,6 @@
   </properties>
 
   <dependencies>
-
     <dependency>
       <groupId>javax.servlet</groupId>
       <artifactId>javax.servlet-api</artifactId>
@@ -37,8 +36,8 @@
       <version>2.10.1</version>
     </dependency>
 
-    <!-- Assignment 2: RabbitMQ producer. NOT provided scope: Tomcat does not
-         ship an AMQP client, so the jar must be packaged inside the WAR. -->
+    <!-- A2: RabbitMQ Java client. Default (compile) scope, because Tomcat
+         does not ship it: the jar must be packaged inside the WAR. -->
     <dependency>
       <groupId>com.rabbitmq</groupId>
       <artifactId>amqp-client</artifactId>
@@ -47,9 +46,8 @@
   </dependencies>
 
   <build>
-    <!-- Keep the WAR name (and therefore the Tomcat context path) identical
-         to Assignment 1, so the A1 client's baseUrl .../ski-servlet keeps
-         working unchanged against server-v2 and, later, against the ALB. -->
+    <!-- Same WAR name as A1, so the context path stays /ski-servlet
+         and the A1 client's baseUrl keeps working. -->
     <finalName>ski-servlet</finalName>
     <plugins>
       <plugin>

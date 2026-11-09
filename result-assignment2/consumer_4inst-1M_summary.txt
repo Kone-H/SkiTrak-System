@@ -1,0 +1,12 @@
+============================================================
+Consumer monitor summary  (/Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/consumer_4inst-1M.csv)
+------------------------------------------------------------
+Duration          : 1724 s, 853 polls OK, 8 failed
+Swipes processed  : 999993 during monitoring
+Avg rate          : 585.5 swipes/s (all intervals)
+Avg rate (active) : 593.8 swipes/s (840 intervals with rate > 0)
+Peak rate         : 1207.0 swipes/s
+Avg lag           : 2.6 ms (mean of 170 non-empty 10 s windows)
+Max lag           : 186 ms
+Target: avg lag < 100 ms -> MET
+============================================================

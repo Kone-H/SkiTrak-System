@@ -1,0 +1,35 @@
+
+===== Overall (all 500000 swipes) =====
+Threads:         32 warmup, then 128 main
+Successful:      500000
+Failed:          0
+Retries:         69  (69 swipes needed at least one retry)
+Total wall time: 994005 ms  (warmup 69197 ms + main 924808 ms)
+Throughput:      503.0 swipes/s
+
+===== Subscribe Path (WebSocket leaderboard) =====
+Subscribers:         10
+Last leaderboard received per resort (top 3):
+  resort 1 (48672 swipes aggregated): #1 skier 10061=1630ft #2 skier 22247=1365ft #3 skier 86516=1355ft
+  resort 2 (49663 swipes aggregated): #1 skier 36805=1460ft #2 skier 57167=1365ft #3 skier 11953=1350ft
+  resort 3 (48028 swipes aggregated): #1 skier 37581=1545ft #2 skier 36142=1425ft #3 skier 55454=1390ft
+  resort 4 (48035 swipes aggregated): #1 skier 13145=1710ft #2 skier 18533=1460ft #3 skier 75284=1375ft
+  resort 5 (49174 swipes aggregated): #1 skier 45525=1865ft #2 skier 37667=1660ft #3 skier 76751=1405ft
+  resort 6 (49067 swipes aggregated): #1 skier 7404=1450ft #2 skier 99091=1430ft #3 skier 48927=1410ft
+  resort 7 (49920 swipes aggregated): #1 skier 27504=1685ft #2 skier 57188=1500ft #3 skier 19639=1425ft
+  resort 8 (49435 swipes aggregated): #1 skier 32393=1730ft #2 skier 20828=1465ft #3 skier 55647=1440ft
+  resort 9 (47577 swipes aggregated): #1 skier 52612=2115ft #2 skier 6005=1575ft #3 skier 45862=1325ft
+  resort 10 (47007 swipes aggregated): #1 skier 67355=1555ft #2 skier 73078=1540ft #3 skier 44858=1310ft
+Total updates:       1232
+Reconnections:       0  (Part 3 failover evidence)
+Push latency (receive time - serverTimestamp; includes clock skew):
+  mean=-67.6 ms, median=-73 ms, p95=-54 ms, p99=-23 ms
+
+===== Ingest Latency (measured per swipe) =====
+Swipes measured: 500000
+Mean:            239.2 ms
+Median:          199 ms
+p95:             554 ms
+p99:             1010 ms
+Min:             21 ms
+Max:             9881 ms

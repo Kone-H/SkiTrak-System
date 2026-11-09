@@ -1,0 +1,131 @@
+Polling http://34.220.212.12:15672 every 5s -> /Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/queue_4inst.csv  (Ctrl-C to stop)
+2026-11-08T19:10:37  depth=0       dlq=0     pub=     0.0/s deliver=     0.0/s ack=     0.0/s consumers=10
+2026-11-08T19:10:42  depth=0       dlq=0     pub=     0.0/s deliver=     0.0/s ack=     0.0/s consumers=10
+2026-11-08T19:10:47  depth=0       dlq=0     pub=    57.2/s deliver=   350.0/s ack=   346.0/s consumers=10
+2026-11-08T19:10:52  depth=26      dlq=0     pub=   573.8/s deliver=   559.0/s ack=   559.0/s consumers=10
+2026-11-08T19:10:57  depth=37      dlq=0     pub=   530.0/s deliver=   546.2/s ack=   550.0/s consumers=10
+2026-11-08T19:11:02  depth=32      dlq=0     pub=   553.6/s deliver=   565.4/s ack=   557.4/s consumers=10
+2026-11-08T19:11:07  depth=28      dlq=0     pub=   494.6/s deliver=   422.4/s ack=   419.2/s consumers=10
+2026-11-08T19:11:12  depth=41      dlq=0     pub=   487.0/s deliver=   614.6/s ack=   618.2/s consumers=10
+2026-11-08T19:11:17  depth=30      dlq=0     pub=   645.6/s deliver=   581.8/s ack=   581.4/s consumers=10
+2026-11-08T19:11:22  depth=41      dlq=0     pub=   604.6/s deliver=   616.0/s ack=   619.0/s consumers=10
+2026-11-08T19:11:27  depth=29      dlq=0     pub=   580.4/s deliver=   542.2/s ack=   542.0/s consumers=10
+2026-11-08T19:11:32  depth=35      dlq=0     pub=   513.8/s deliver=   544.2/s ack=   541.8/s consumers=10
+2026-11-08T19:11:37  depth=57      dlq=0     pub=   631.0/s deliver=   656.4/s ack=   662.0/s consumers=10
+2026-11-08T19:11:42  depth=46      dlq=0     pub=   638.6/s deliver=   511.2/s ack=   508.8/s consumers=10
+2026-11-08T19:11:47  depth=55      dlq=0     pub=   584.6/s deliver=   731.6/s ack=   733.8/s consumers=10
+2026-11-08T19:11:52  depth=56      dlq=0     pub=   706.8/s deliver=   709.0/s ack=   710.0/s consumers=10
+2026-11-08T19:11:57  depth=64      dlq=0     pub=   741.2/s deliver=   800.2/s ack=   800.0/s consumers=10
+2026-11-08T19:12:02  depth=52      dlq=0     pub=   798.2/s deliver=   758.0/s ack=   747.0/s consumers=10
+2026-11-08T19:12:07  depth=49      dlq=0     pub=   742.4/s deliver=   743.4/s ack=   746.0/s consumers=10
+2026-11-08T19:12:12  depth=14      dlq=0     pub=   756.0/s deliver=   856.6/s ack=   857.0/s consumers=10
+2026-11-08T19:12:17  depth=42      dlq=0     pub=   856.2/s deliver=   727.8/s ack=   727.8/s consumers=10
+2026-11-08T19:12:22  depth=47      dlq=0     pub=   834.8/s deliver=   939.4/s ack=   934.4/s consumers=10
+2026-11-08T19:12:27  depth=49      dlq=0     pub=   849.2/s deliver=   761.4/s ack=   769.0/s consumers=10
+2026-11-08T19:12:32  depth=132     dlq=0     pub=   793.6/s deliver=   812.2/s ack=   808.2/s consumers=10
+2026-11-08T19:12:37  depth=39      dlq=0     pub=   833.8/s deliver=   906.8/s ack=   912.0/s consumers=10
+2026-11-08T19:12:42  depth=53      dlq=0     pub=   925.2/s deliver=   889.6/s ack=   893.4/s consumers=10
+2026-11-08T19:12:47  depth=42      dlq=0     pub=   822.0/s deliver=   846.8/s ack=   846.8/s consumers=10
+2026-11-08T19:12:52  depth=71      dlq=0     pub=   963.4/s deliver=  1157.4/s ack=  1118.8/s consumers=10
+2026-11-08T19:12:57  depth=56      dlq=0     pub=  1117.0/s deliver=   921.0/s ack=   941.8/s consumers=10
+2026-11-08T19:13:02  depth=50      dlq=0     pub=   886.6/s deliver=   824.0/s ack=   830.0/s consumers=10
+2026-11-08T19:13:07  depth=80      dlq=0     pub=   961.6/s deliver=  1018.0/s ack=  1021.4/s consumers=10
+2026-11-08T19:13:12  depth=17      dlq=0     pub=   854.0/s deliver=   807.2/s ack=   808.8/s consumers=10
+2026-11-08T19:13:17  depth=117     dlq=0     pub=   937.6/s deliver=   988.4/s ack=   979.4/s consumers=10
+2026-11-08T19:13:22  depth=108     dlq=0     pub=   923.0/s deliver=   946.8/s ack=   955.8/s consumers=10
+2026-11-08T19:13:27  depth=67      dlq=0     pub=   902.4/s deliver=   800.2/s ack=   804.0/s consumers=10
+2026-11-08T19:13:32  depth=75      dlq=0     pub=   919.2/s deliver=  1138.8/s ack=  1130.4/s consumers=10
+2026-11-08T19:13:37  depth=50      dlq=0     pub=  1116.8/s deliver=   975.4/s ack=   967.0/s consumers=10
+2026-11-08T19:13:42  depth=48      dlq=0     pub=  1221.6/s deliver=  1398.6/s ack=  1417.0/s consumers=10
+2026-11-08T19:13:47  depth=39      dlq=0     pub=  1241.4/s deliver=  1098.4/s ack=  1089.2/s consumers=10
+2026-11-08T19:13:52  depth=59      dlq=0     pub=  1175.6/s deliver=  1293.8/s ack=  1295.4/s consumers=10
+2026-11-08T19:13:57  depth=44      dlq=0     pub=  1130.6/s deliver=  1186.0/s ack=  1142.4/s consumers=10
+2026-11-08T19:14:02  depth=62      dlq=0     pub=  1225.8/s deliver=  1117.6/s ack=  1160.8/s consumers=10
+2026-11-08T19:14:07  depth=42      dlq=0     pub=  1211.0/s deliver=  1326.4/s ack=  1309.2/s consumers=10
+2026-11-08T19:14:12  depth=100     dlq=0     pub=  1277.0/s deliver=  1162.6/s ack=  1189.2/s consumers=10
+2026-11-08T19:14:17  depth=74      dlq=0     pub=  1118.6/s deliver=  1036.6/s ack=  1032.0/s consumers=10
+2026-11-08T19:14:22  depth=33      dlq=0     pub=  1229.2/s deliver=  1141.8/s ack=  1148.0/s consumers=10
+2026-11-08T19:14:27  depth=25      dlq=0     pub=  1109.0/s deliver=  1261.2/s ack=  1258.2/s consumers=10
+2026-11-08T19:14:32  depth=43      dlq=0     pub=  1377.4/s deliver=  1353.8/s ack=  1355.0/s consumers=10
+2026-11-08T19:14:37  depth=47      dlq=0     pub=  1058.8/s deliver=  1094.4/s ack=  1096.6/s consumers=10
+2026-11-08T19:14:42  depth=55      dlq=0     pub=  1345.4/s deliver=  1233.4/s ack=  1219.4/s consumers=10
+2026-11-08T19:14:47  depth=54      dlq=0     pub=  1115.4/s deliver=  1089.8/s ack=  1087.4/s consumers=10
+2026-11-08T19:14:52  depth=40      dlq=0     pub=   988.4/s deliver=  1105.4/s ack=  1111.8/s consumers=10
+2026-11-08T19:14:57  depth=48      dlq=0     pub=  1169.4/s deliver=  1153.8/s ack=  1138.6/s consumers=10
+2026-11-08T19:15:02  depth=29      dlq=0     pub=  1168.8/s deliver=  1053.2/s ack=  1073.2/s consumers=10
+2026-11-08T19:15:07  depth=70      dlq=0     pub=  1027.6/s deliver=  1100.8/s ack=  1102.0/s consumers=10
+2026-11-08T19:15:12  depth=130     dlq=0     pub=  1253.6/s deliver=  1211.8/s ack=  1201.0/s consumers=10
+2026-11-08T19:15:17  depth=33      dlq=0     pub=  1147.8/s deliver=  1145.0/s ack=  1145.4/s consumers=10
+2026-11-08T19:15:22  depth=23      dlq=0     pub=  1248.6/s deliver=  1167.8/s ack=  1152.2/s consumers=10
+2026-11-08T19:15:27  depth=52      dlq=0     pub=  1111.8/s deliver=  1241.4/s ack=  1224.4/s consumers=10
+2026-11-08T19:15:32  depth=50      dlq=0     pub=  1285.0/s deliver=  1272.0/s ack=  1311.6/s consumers=10
+2026-11-08T19:15:37  depth=32      dlq=0     pub=  1039.8/s deliver=  1038.8/s ack=  1030.6/s consumers=10
+2026-11-08T19:15:42  depth=44      dlq=0     pub=  1029.0/s deliver=  1026.2/s ack=  1041.8/s consumers=10
+2026-11-08T19:15:47  depth=41      dlq=0     pub=  1239.6/s deliver=  1148.0/s ack=  1148.0/s consumers=10
+2026-11-08T19:15:52  depth=38      dlq=0     pub=  1081.2/s deliver=  1059.0/s ack=  1045.6/s consumers=10
+2026-11-08T19:15:57  depth=112     dlq=0     pub=  1059.4/s deliver=  1046.8/s ack=  1051.0/s consumers=10
+2026-11-08T19:16:02  depth=31      dlq=0     pub=  1047.2/s deliver=  1101.6/s ack=  1100.4/s consumers=10
+2026-11-08T19:16:07  depth=15      dlq=0     pub=   923.0/s deliver=   887.2/s ack=   889.8/s consumers=10
+2026-11-08T19:16:12  depth=49      dlq=0     pub=  1028.2/s deliver=  1017.2/s ack=  1022.4/s consumers=10
+2026-11-08T19:16:17  depth=39      dlq=0     pub=  1075.8/s deliver=  1075.2/s ack=  1076.6/s consumers=10
+2026-11-08T19:16:22  depth=72      dlq=0     pub=  1078.8/s deliver=  1152.6/s ack=  1153.8/s consumers=10
+2026-11-08T19:16:27  depth=11      dlq=0     pub=  1076.4/s deliver=  1004.8/s ack=   972.6/s consumers=10
+2026-11-08T19:16:32  depth=62      dlq=0     pub=   983.4/s deliver=   995.2/s ack=   984.6/s consumers=10
+2026-11-08T19:16:37  depth=27      dlq=0     pub=   984.6/s deliver=  1032.0/s ack=  1061.4/s consumers=10
+2026-11-08T19:16:42  depth=74      dlq=0     pub=  1128.4/s deliver=  1056.2/s ack=  1059.2/s consumers=10
+2026-11-08T19:16:47  depth=34      dlq=0     pub=  1152.6/s deliver=  1157.6/s ack=  1135.4/s consumers=10
+2026-11-08T19:16:52  depth=92      dlq=0     pub=  1053.8/s deliver=   948.6/s ack=   981.2/s consumers=10
+2026-11-08T19:16:57  depth=76      dlq=0     pub=   879.2/s deliver=   911.0/s ack=   911.0/s consumers=10
+2026-11-08T19:17:02  depth=53      dlq=0     pub=   837.6/s deliver=   849.0/s ack=   828.6/s consumers=10
+2026-11-08T19:17:07  depth=41      dlq=0     pub=   852.8/s deliver=  1004.8/s ack=  1014.6/s consumers=10
+2026-11-08T19:17:12  depth=78      dlq=0     pub=   988.6/s deliver=   847.0/s ack=   847.2/s consumers=10
+2026-11-08T19:17:17  depth=28      dlq=0     pub=   813.4/s deliver=   842.4/s ack=   818.4/s consumers=10
+2026-11-08T19:17:22  depth=72      dlq=0     pub=  1014.0/s deliver=  1052.4/s ack=  1074.4/s consumers=10
+2026-11-08T19:17:27  depth=74      dlq=0     pub=  1032.8/s deliver=  1060.0/s ack=  1065.2/s consumers=10
+2026-11-08T19:17:32  depth=37      dlq=0     pub=   931.8/s deliver=   835.8/s ack=   837.8/s consumers=10
+2026-11-08T19:17:37  depth=83      dlq=0     pub=   880.0/s deliver=   849.8/s ack=   853.0/s consumers=10
+2026-11-08T19:17:42  depth=44      dlq=0     pub=   950.0/s deliver=   914.4/s ack=   902.4/s consumers=10
+2026-11-08T19:17:47  depth=27      dlq=0     pub=   872.8/s deliver=   915.4/s ack=   920.2/s consumers=10
+2026-11-08T19:17:52  depth=18      dlq=0     pub=   865.6/s deliver=   863.2/s ack=   868.2/s consumers=10
+2026-11-08T19:17:57  depth=74      dlq=0     pub=   985.0/s deliver=  1033.8/s ack=  1035.4/s consumers=10
+2026-11-08T19:18:02  depth=16      dlq=0     pub=   906.4/s deliver=   867.0/s ack=   845.2/s consumers=10
+2026-11-08T19:18:07  depth=30      dlq=0     pub=   837.2/s deliver=   798.6/s ack=   822.4/s consumers=10
+2026-11-08T19:18:12  depth=33      dlq=0     pub=   839.4/s deliver=   909.6/s ack=   901.8/s consumers=10
+2026-11-08T19:18:17  depth=38      dlq=0     pub=   850.0/s deliver=   853.6/s ack=   856.2/s consumers=10
+2026-11-08T19:18:22  depth=36      dlq=0     pub=   919.8/s deliver=   915.6/s ack=   913.4/s consumers=10
+2026-11-08T19:18:27  depth=32      dlq=0     pub=   921.0/s deliver=   981.4/s ack=   983.2/s consumers=10
+2026-11-08T19:18:32  depth=10      dlq=0     pub=  1057.2/s deliver=  1028.0/s ack=  1027.6/s consumers=10
+2026-11-08T19:18:37  depth=58      dlq=0     pub=  1068.2/s deliver=  1080.4/s ack=  1082.6/s consumers=10
+2026-11-08T19:18:42  depth=52      dlq=0     pub=   746.8/s deliver=   562.2/s ack=   564.4/s consumers=10
+2026-11-08T19:18:47  depth=50      dlq=0     pub=   646.2/s deliver=   680.2/s ack=   681.8/s consumers=10
+2026-11-08T19:18:52  depth=47      dlq=0     pub=   767.2/s deliver=   824.8/s ack=   822.6/s consumers=10
+2026-11-08T19:18:57  depth=177     dlq=0     pub=   750.0/s deliver=   742.2/s ack=   743.8/s consumers=10
+2026-11-08T19:19:02  depth=50      dlq=0     pub=   891.0/s deliver=   885.0/s ack=   878.6/s consumers=10
+2026-11-08T19:19:07  depth=61      dlq=0     pub=   917.4/s deliver=   996.0/s ack=  1001.8/s consumers=10
+2026-11-08T19:19:12  depth=76      dlq=0     pub=  1056.4/s deliver=  1092.8/s ack=  1093.2/s consumers=10
+2026-11-08T19:19:17  depth=131     dlq=0     pub=  1193.4/s deliver=  1204.8/s ack=  1203.4/s consumers=10
+2026-11-08T19:19:22  depth=229     dlq=0     pub=  1168.2/s deliver=  1039.2/s ack=  1028.0/s consumers=10
+2026-11-08T19:19:27  depth=49      dlq=0     pub=   912.4/s deliver=   964.0/s ack=   969.2/s consumers=10
+2026-11-08T19:19:32  depth=68      dlq=0     pub=   920.4/s deliver=   875.2/s ack=   882.2/s consumers=10
+2026-11-08T19:19:37  depth=15      dlq=0     pub=   373.0/s deliver=   158.4/s ack=   160.2/s consumers=10
+2026-11-08T19:19:42  depth=0       dlq=0     pub=     0.0/s deliver=     0.0/s ack=     0.0/s consumers=10
+2026-11-08T19:19:47  depth=0       dlq=0     pub=     0.0/s deliver=     0.0/s ack=     0.0/s consumers=10
+
+============================================================
+Queue monitor summary  (/Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/queue_4inst.csv)
+------------------------------------------------------------
+Duration          : 554 s, 111 polls OK, 0 failed
+Peak queue depth  : 0 ready  (peak unacked/in-flight 229)
+Avg queue depth   : 0.0 ready (all polls)
+Final DLQ depth   : 0 (peak 0)
+Avg publish rate  : 900.9 msg/s (all polls)
+Avg ack rate      : 900.9 msg/s (all polls)
+While active (107 polls with a rate >= 1 msg/s):
+  Avg queue depth : 0.0 ready
+  Avg producer    : 934.6 msg/s (publish)
+  Avg consumer    : 934.6 msg/s (ack)
+  Peak producer   : 1377.4 msg/s
+  Peak consumer   : 1417.0 msg/s
+Target: queue depth < 1000 -> MET
+============================================================
+Saved /Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/queue_4inst.csv and /Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/queue_4inst_summary.txt

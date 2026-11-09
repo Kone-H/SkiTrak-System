@@ -1,0 +1,24 @@
+1) Without the cookie (what the load client does - java.net.http.HttpClient keeps no
+   cookies) requests are spread across targets. serverId of each answer:
+"serverId":"ingest-1"
+"serverId":"ingest-1"
+"serverId":"ingest-2"
+"serverId":"ingest-2"
+"serverId":"ingest-1"
+"serverId":"ingest-2"
+"serverId":"ingest-1"
+"serverId":"ingest-1"
+   -> compare the per-instance RequestCount in CloudWatch (target group > Monitoring),
+      or the serverId field of the queued events in the RabbitMQ UI (Get messages).
+
+2) With the AWSALB cookie every request lands on the SAME target:
+AWSALBCORS	2HsrVcLnyZr/LYBLY203rboe6ogRRsMGNZ3t1+l1zbx/13FuaPv+yIxTaM7Iw7pT0a2Be4yB2QjBqRdKON8EW/GUbK6cggvDQpzcZqiU/22/lX53pkAAGspmlvsw
+{"status":"Active","serverId":"ingest-2","brokerConnected":true,"availableChannels":32,"backplaneConnected":true,"backplaneUpdatesReceived":1232,"wsSubscribers":0}
+{"status":"Active","serverId":"ingest-2","brokerConnected":true,"availableChannels":32,"backplaneConnected":true,"backplaneUpdatesReceived":1232,"wsSubscribers":0}
+{"status":"Active","serverId":"ingest-2","brokerConnected":true,"availableChannels":32,"backplaneConnected":true,"backplaneUpdatesReceived":1232,"wsSubscribers":0}
+{"status":"Active","serverId":"ingest-2","brokerConnected":true,"availableChannels":32,"backplaneConnected":true,"backplaneUpdatesReceived":1232,"wsSubscribers":0}
+{"status":"Active","serverId":"ingest-2","brokerConnected":true,"availableChannels":32,"backplaneConnected":true,"backplaneUpdatesReceived":1232,"wsSubscribers":0}
+
+3) WebSocket: connect, then check which server holds it - exactly one ingest server's
+   /health shows wsSubscribers=1 for as long as the socket is open:
+   wscat -c ws://skitrak-alb-1282860192.us-west-2.elb.amazonaws.com/ski-servlet/leaderboard/7

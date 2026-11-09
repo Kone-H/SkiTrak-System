@@ -1,0 +1,34 @@
+2026-11-08 19:10:28 ========== unattended run of Test 3a + 3b ==========
+2026-11-08 19:10:28 precheck ingest-1: "serverId":"ingest-1","brokerConnected":true
+2026-11-08 19:10:28 precheck ingest-2: "serverId":"ingest-2","brokerConnected":true
+2026-11-08 19:10:28 precheck ingest-3: "serverId":"ingest-3","brokerConnected":true
+2026-11-08 19:10:28 precheck ingest-4: "serverId":"ingest-4","brokerConnected":true
+2026-11-08 19:10:30 precheck ALB: ingest-1=4 ingest-2=5 ingest-3=5 ingest-4=6 
+2026-11-08 19:10:30 ===== TEST 4inst: 128 threads, 500000 swipes, failover=no
+2026-11-08 19:10:33 consumer restarted: {"status":"UP","connected":true,"activeResortConsumers":10,"swipesProcessed":0}
+2026-11-08 19:10:37 system metrics started on 6 hosts
+2026-11-08 19:10:37 monitors started (queue pid 31344, consumer pid 31346)
+2026-11-08 19:10:42 client START: http://skitrak-alb-1282860192.us-west-2.elb.amazonaws.com/ski-servlet 128 500000
+2026-11-08 19:19:36 client END (exit 0) after 534 s
+2026-11-08 19:19:53 monitors stopped
+2026-11-08 19:20:03 system metrics fetched
+2026-11-08 19:20:03 --- client:
+Successful:      500000
+Failed:          0
+Retries:         0  (0 swipes needed at least one retry)
+Total wall time: 529730 ms  (warmup 57167 ms + main 472563 ms)
+Throughput:      943.9 swipes/s
+Reconnections:       0  (Part 3 failover evidence)
+Mean:            124.0 ms
+p99:             282 ms
+2026-11-08 19:20:03 --- swipesByServer:
+    "swipesByServer": {
+        "ingest-1": 124998,
+        "ingest-2": 125000,
+        "ingest-3": 125002,
+        "ingest-4": 125000
+    }
+}
+2026-11-08 19:20:03 --- resort 7 (client vs consumer):
+  resort 7 (49660 swipes aggregated): #1 skier 80150=1575ft #2 skier 24921=1570ft #3 skier 53927=1370ft
+{"resortID":"7","dayID":"1","swipesAggregated":50254,"top":[{"rank":1,"skierID":"80150","vertical":1575},{"rank":2,"skierID":"24921","vertical":1570},{"rank":3,"skierID":"53927","vertical"

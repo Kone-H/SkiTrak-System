@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class LoadClientMsg {
-  private static final int TOTAL_SWIPES = 500000;
+  private static int TOTAL_SWIPES = 500000;          // A2: overridable by the 3rd argument (1M stress test)
   private static final int NUM_RESORTS = 10;
   private static final int WARMUP_THREADS = 32;
   private static final int ACTUAL_THREADS = 128;   // default main-phase threads if none given
@@ -38,10 +38,17 @@ public class LoadClientMsg {
   private static final String OUTPUT_DIR = "../results/";   // results/ at the repo root
   private static final int BUCKET_SECONDS = 10;               // throughput chart: one point per 10 s
 
-  // Program arguments: <baseUrl> [mainThreads]
+  // Program arguments: <baseUrl> [mainThreads] [totalSwipes]
   public static void main(String[] args) throws Exception {
     String baseUrl = args.length > 0 ? args[0] : "http://localhost:8080/ski-servlet";
     int mainThreads = args.length > 1 ? Integer.parseInt(args[1]) : ACTUAL_THREADS;
+    if (args.length > 2) {
+      TOTAL_SWIPES = Integer.parseInt(args[2]);
+      if (TOTAL_SWIPES <= WARMUP_TOTAL) {
+        // The warmup alone sends WARMUP_TOTAL swipes; with fewer it would wait forever.
+        throw new IllegalArgumentException("totalSwipes must be > " + WARMUP_TOTAL);
+      }
+    }
 
     // generate swipe and put in queue
     BlockingQueue<SwipeEvent> queue = new LinkedBlockingQueue<>(10000);
@@ -57,44 +64,46 @@ public class LoadClientMsg {
 
     // 2. warmup: 32 threads x 1000 swipes
     long warmupMs = runWarmup(sender, queue);
-    double avgWaitTime = (double) warmupMs / (double) WARMUP_TOTAL * WARMUP_THREADS;
-    printWarmupSummary(sender, warmupMs, avgWaitTime);
-
-    // keep the warmup counts so the main phase can be reported on its own
-    int warmupSuccess = sender.getSuccessCount();
-    int warmupFailed = sender.getFailureCount();
+    // A2: not needed (A1 metric) - separate warmup summary; the Overall block covers the run
+    // double avgWaitTime = (double) warmupMs / (double) WARMUP_TOTAL * WARMUP_THREADS;
+    // printWarmupSummary(sender, warmupMs, avgWaitTime);
+    // int warmupSuccess = sender.getSuccessCount();
+    // int warmupFailed = sender.getFailureCount();
 
     // 3. main phase: send everything warmup did not send (500,000 - 32,000 = 468,000)
     int mainTotal = TOTAL_SWIPES - WARMUP_TOTAL;
     long mainMs = runMainPhase(mainThreads, mainTotal, sender, queue);
 
-    // 4. ingest run is over: close the subscriptions
+    // 4. ingest run is over. A2: the consumers lag a little behind the last 201, so keep
+    //    listening a few seconds for the final leaderboards, then close the subscriptions
+    Thread.sleep(3000);
     closeSubscribers();
 
-    // 5. reports
-    double actualThroughput = mainTotal * 1000.0 / mainMs;
-    printMainSummary(mainThreads, mainTotal, sender.getSuccessCount() - warmupSuccess,
-        sender.getFailureCount() - warmupFailed, mainMs, actualThroughput);
-    printLittlesLaw(mainThreads, avgWaitTime, actualThroughput);
-    printOverall(sender, warmupMs, mainMs);
-    printConnectionStats(mainThreads, sender);
+    // 5. reports. A2 needs: runtime, throughput, failures, retries (Overall), ingest latency
+    //    (Part 3 latency impact) and the real leaderboards the subscribers received.
+    // A2: not needed (A1 metrics) - main-phase summary, Little's Law, HTTP connection estimate
+    // double actualThroughput = mainTotal * 1000.0 / mainMs;
+    // printMainSummary(mainThreads, mainTotal, sender.getSuccessCount() - warmupSuccess,
+    //     sender.getFailureCount() - warmupFailed, mainMs, actualThroughput);
+    // printLittlesLaw(mainThreads, avgWaitTime, actualThroughput);
+    printOverall(sender, mainThreads, warmupMs, mainMs);
+    // printConnectionStats(mainThreads, sender);
     printSubscribeSummary();
 
-    // 5b. Part 2: per-swipe ingest latency statistics and throughput per resort
+    // 5b. per-swipe ingest latency statistics
     printIngestStats(warmupMs + mainMs);
 
-    // 6. single writer: write every record to CSV after all sender threads are done
-    String csvPath = OUTPUT_DIR + "swipes_" + mainThreads + "threads.csv";
-    long writeStart = System.nanoTime();
-    CsvWriter.writeSwipeRecords(records, csvPath);
-    long writeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - writeStart);
-    printCsvSummary(csvPath, writeMs);
-
-    // 7. Part 2 visualization data: throughput in 10-second buckets, written to a second CSV
-    double[] throughputPerBucket = throughputPerBucket();
-    String bucketPath = OUTPUT_DIR + "throughput_" + mainThreads + "threads.csv";
-    CsvWriter.writeThroughputBuckets(throughputPerBucket, BUCKET_SECONDS, bucketPath);
-    printThroughputBuckets(throughputPerBucket, bucketPath);
+    // A2: not needed (A1 Part 2) - per-swipe CSV and throughput-over-time CSV
+    //     (A2 tracks queue depth over time with monitoring/queue_monitor.py instead)
+    // String csvPath = OUTPUT_DIR + "swipes_" + mainThreads + "threads.csv";
+    // long writeStart = System.nanoTime();
+    // CsvWriter.writeSwipeRecords(records, csvPath);
+    // long writeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - writeStart);
+    // printCsvSummary(csvPath, writeMs);
+    // double[] throughputPerBucket = throughputPerBucket();
+    // String bucketPath = OUTPUT_DIR + "throughput_" + mainThreads + "threads.csv";
+    // CsvWriter.writeThroughputBuckets(throughputPerBucket, BUCKET_SECONDS, bucketPath);
+    // printThroughputBuckets(throughputPerBucket, bucketPath);
 
     generator.join();   // the generator stops by itself after producing exactly TOTAL_SWIPES
   }
@@ -206,12 +215,16 @@ public class LoadClientMsg {
     System.out.printf("Actual / Predicted:    %.1f%%%n", actualThroughput / predictedThroughput * 100);
   }
 
-  private static void printOverall(SwipeSender sender, long warmupMs, long mainMs) {
+  // A2 client metrics: runtime, throughput, failures, retries
+  private static void printOverall(SwipeSender sender, int mainThreads, long warmupMs, long mainMs) {
     long totalMs = warmupMs + mainMs;
     System.out.println();
     System.out.println("===== Overall (all " + TOTAL_SWIPES + " swipes) =====");
+    System.out.println("Threads:         " + WARMUP_THREADS + " warmup, then " + mainThreads + " main");
     System.out.println("Successful:      " + sender.getSuccessCount());
     System.out.println("Failed:          " + sender.getFailureCount());
+    System.out.println("Retries:         " + sender.getRetryCount()
+        + "  (" + sender.getRetriedSwipes() + " swipes needed at least one retry)");
     System.out.println("Total wall time: " + totalMs + " ms  (warmup " + warmupMs + " ms + main " + mainMs + " ms)");
     System.out.printf("Throughput:      %.1f swipes/s%n", TOTAL_SWIPES * 1000.0 / totalMs);
   }
@@ -238,13 +251,21 @@ public class LoadClientMsg {
     System.out.println("===== Subscribe Path (WebSocket leaderboard) =====");
     int totalUpdates = 0;
     for (int r = 1; r <= NUM_RESORTS; r++) {
-      System.out.println("Resort " + r + " updates:   " + updatesPerResort[r - 1].get());
+      // A2: not needed (A1 metric) - per-resort update count
+      // System.out.println("Resort " + r + " updates:   " + updatesPerResort[r - 1].get());
       totalUpdates += updatesPerResort[r - 1].get();
     }
     System.out.println("Subscribers:         " + NUM_RESORTS);
+    // A2 evidence: the last leaderboard each subscriber received is the REAL one
+    // computed from the swipes this run sent (compare with consumer /leaderboard)
+    System.out.println("Last leaderboard received per resort (top 3):");
+    for (int r = 1; r <= NUM_RESORTS; r++) {
+      System.out.println("  " + LeaderboardSubscriber.lastSummary(Integer.toString(r)));
+    }
     System.out.println("Total updates:       " + totalUpdates);
-    System.out.println("Reconnections:       " + reconnections.get());
-    System.out.printf("Avg connect time:    %.1f ms%n", (double) totalConnectMs / NUM_RESORTS);
+    System.out.println("Reconnections:       " + reconnections.get() + "  (Part 3 failover evidence)");
+    // A2: not needed (A1 metric) - WebSocket connect time
+    // System.out.printf("Avg connect time:    %.1f ms%n", (double) totalConnectMs / NUM_RESORTS);
     if (!pushLatencies.isEmpty()) {
       LatencyStats push = new LatencyStats(new ArrayList<>(pushLatencies));
       System.out.println("Push latency (receive time - serverTimestamp; includes clock skew):");
@@ -277,14 +298,14 @@ public class LoadClientMsg {
       System.out.println("Max:             " + ingest.max() + " ms");
     }
 
-    // throughput per resort = successful swipes for that resort / total wall time
-    double totalSeconds = totalMs / 1000.0;
-    System.out.println();
-    System.out.println("===== Throughput per Resort =====");
-    for (int r = 1; r <= NUM_RESORTS; r++) {
-      System.out.printf("Resort %2d: %6d swipes, %.1f swipes/s%n",
-          r, successPerResort[r - 1], successPerResort[r - 1] / totalSeconds);
-    }
+    // A2: not needed (A1 metric) - throughput per resort
+    // double totalSeconds = totalMs / 1000.0;
+    // System.out.println();
+    // System.out.println("===== Throughput per Resort =====");
+    // for (int r = 1; r <= NUM_RESORTS; r++) {
+    //   System.out.printf("Resort %2d: %6d swipes, %.1f swipes/s%n",
+    //       r, successPerResort[r - 1], successPerResort[r - 1] / totalSeconds);
+    // }
   }
 
   private static void printCsvSummary(String csvPath, long writeMs) throws IOException {

@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0;background:#fcfcfb"><svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" font-family="-apple-system, Helvetica, Arial, sans-serif"><rect width="900" height="520" fill="#fcfcfb"/>
+<text x="40" y="38" font-size="21" font-weight="700" fill="#0b0b0b">Client throughput by deployment</text>
+<text x="40" y="60" font-size="13" fill="#52514e">Overall swipes/s reported by client-part2 (128 client threads in every run; 1M run includes the failover)</text>
+<line x1="100" y1="420.0" x2="860" y2="420.0" stroke="#e4e3df"/><text x="92" y="424.0" font-size="12" fill="#52514e" text-anchor="end">0</text>
+<line x1="100" y1="354.0" x2="860" y2="354.0" stroke="#e4e3df"/><text x="92" y="358.0" font-size="12" fill="#52514e" text-anchor="end">200</text>
+<line x1="100" y1="288.0" x2="860" y2="288.0" stroke="#e4e3df"/><text x="92" y="292.0" font-size="12" fill="#52514e" text-anchor="end">400</text>
+<line x1="100" y1="222.0" x2="860" y2="222.0" stroke="#e4e3df"/><text x="92" y="226.0" font-size="12" fill="#52514e" text-anchor="end">600</text>
+<line x1="100" y1="156.0" x2="860" y2="156.0" stroke="#e4e3df"/><text x="92" y="160.0" font-size="12" fill="#52514e" text-anchor="end">800</text>
+<line x1="100" y1="90.0" x2="860" y2="90.0" stroke="#e4e3df"/><text x="92" y="94.0" font-size="12" fill="#52514e" text-anchor="end">1000</text>
+<text x="42" y="255.0" font-size="12" fill="#52514e" text-anchor="middle" transform="rotate(-90 42 255.0)">swipes / s</text>
+<path d="M140.0,420 V211.21600000000004 Q140.0,207.21600000000004 144.0,207.21600000000004 H246.0 Q250.0,207.21600000000004 250.0,211.21600000000004 V420 Z" fill="#2a78d6"/>
+<text x="195.0" y="199.21600000000004" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">645</text>
+<text x="195.0" y="442" font-size="13" fill="#52514e" text-anchor="middle">1 server</text>
+<text x="195.0" y="458" font-size="13" fill="#52514e" text-anchor="middle">(direct)</text>
+<path d="M330.0,420 V258.01 Q330.0,254.01 334.0,254.01 H436.0 Q440.0,254.01 440.0,258.01 V420 Z" fill="#2a78d6"/>
+<text x="385.0" y="246.01" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">503</text>
+<text x="385.0" y="442" font-size="13" fill="#52514e" text-anchor="middle">2 servers</text>
+<text x="385.0" y="458" font-size="13" fill="#52514e" text-anchor="middle">(ALB)</text>
+<path d="M520.0,420 V112.51300000000003 Q520.0,108.51300000000003 524.0,108.51300000000003 H626.0 Q630.0,108.51300000000003 630.0,112.51300000000003 V420 Z" fill="#2a78d6"/>
+<text x="575.0" y="100.51300000000003" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">944</text>
+<text x="575.0" y="442" font-size="13" fill="#52514e" text-anchor="middle">4 servers</text>
+<text x="575.0" y="458" font-size="13" fill="#52514e" text-anchor="middle">(ALB)</text>
+<path d="M710.0,420 V229.696 Q710.0,225.696 714.0,225.696 H816.0 Q820.0,225.696 820.0,229.696 V420 Z" fill="#2a78d6"/>
+<text x="765.0" y="217.696" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="middle">589</text>
+<text x="765.0" y="442" font-size="13" fill="#52514e" text-anchor="middle">4 servers, 1M</text>
+<text x="765.0" y="458" font-size="13" fill="#52514e" text-anchor="middle">(ALB + failover)</text>
+<line x1="100" y1="420" x2="860" y2="420" stroke="#52514e"/></svg></body></html>

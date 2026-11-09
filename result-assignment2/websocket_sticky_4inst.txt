@@ -1,0 +1,2 @@
+19:11:43 wsSubscribers: ingest-1=4 ingest-2=2 ingest-3=2 ingest-4=2
+19:12:44 wsSubscribers: ingest-1=4 ingest-2=2 ingest-3=2 ingest-4=2

@@ -1,0 +1,17 @@
+============================================================
+Queue monitor summary  (/Users/kone_file/Desktop/6650/SkiTrak-System/result-assignment2/queue_4inst-1M.csv)
+------------------------------------------------------------
+Duration          : 1723 s, 345 polls OK, 0 failed
+Peak queue depth  : 0 ready  (peak unacked/in-flight 173)
+Avg queue depth   : 0.0 ready (all polls)
+Final DLQ depth   : 0 (peak 0)
+Avg publish rate  : 579.8 msg/s (all polls)
+Avg ack rate      : 578.0 msg/s (all polls)
+While active (341 polls with a rate >= 1 msg/s):
+  Avg queue depth : 0.0 ready
+  Avg producer    : 586.6 msg/s (publish)
+  Avg consumer    : 584.8 msg/s (ack)
+  Peak producer   : 1125.4 msg/s
+  Peak consumer   : 1121.0 msg/s
+Target: queue depth < 1000 -> MET
+============================================================

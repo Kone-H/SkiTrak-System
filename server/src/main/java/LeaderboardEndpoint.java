@@ -58,7 +58,7 @@ public class LeaderboardEndpoint {
     }
     Map<String, Object> msg = new LinkedHashMap<>();
     msg.put("resortID", resortID);
-    msg.put("serverTimestamp", Instant.now().toString());   // client 用"收到的时间 - 这个时间"算 push latency
+    msg.put("serverTimestamp", Instant.now().toString());   // client
     msg.put("top", topN);
     return gson.toJson(msg);
 

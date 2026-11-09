@@ -5,11 +5,18 @@
          http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
   version="4.0">
 
-  <display-name>Ski Resort API</display-name>
+  <display-name>Ski Resort API v2</display-name>
+
+  <!-- A2: runs once at deploy time, before any request.
+       Creates the RabbitMQ connection, channel pool and publisher. -->
+  <listener>
+    <listener-class>AppLifecycle</listener-class>
+  </listener>
 
   <servlet>
     <servlet-name>SkierServlet</servlet-name>
     <servlet-class>SkierServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
   </servlet>
 
   <servlet-mapping>

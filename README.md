@@ -1,4 +1,27 @@
-# SkiTrak — CS6650 Assignment 1
+# SkiTrak — CS6650 Assignments 1 & 2
+
+## Assignment 2 — where things are
+
+| Folder | What it is |
+|---|---|
+| `server-v2/` | Ingest server. A valid swipe is enriched with the lift's vertical and published to RabbitMQ (`skitrak.exchange` → `resort.{id}`) with publisher confirms. It returns 201 only after the broker confirms and 503 otherwise. One connection plus a channel pool, with background reconnect. It also hosts the WebSocket leaderboard, fed by the backplane (`mq/BackplaneSubscriber`, `ws/LeaderboardHub`). |
+| `consumer/` | Standalone consumer. One channel per resort queue (per-resort order) and manual batched acks. It dedupes on `eventId`, keeps a per-skier vertical and a per-resort top-N, and publishes changed leaderboards to the `leaderboard.fanout` backplane. `/health` and `/metrics` are on port 8081. |
+| `deployment/` | RabbitMQ (Docker), consumer (systemd plus a health timer), ingest deploy script, and ALB creation and stickiness scripts. See `deployment/README.md`. |
+| `monitoring/` | Queue-depth and consumer monitors (CSV), plot script, EC2 system metrics. |
+| `client-part1/`, `client-part2/` | The A1 load client. A2 adds a third argument for the total number of swipes (1M stress test; it must be more than 32,000) and prints the last real leaderboard each subscriber received. |
+| `AI_USAGE.md` | AI usage reflection. |
+
+Local run:
+
+```bash
+brew services start rabbitmq
+(cd server-v2 && mvn clean package)    # deploy target/ski-servlet.war to Tomcat 9
+(cd consumer && mvn clean package && java -jar target/skitrak-consumer.jar)
+```
+
+---
+
+## Assignment 1
 
 A swipe-ingest server (REST + WebSocket, one WAR on Tomcat 9 / AWS EC2) and a multithreaded load client that sends 500,000 lift-swipe events while 10 WebSocket subscribers watch the live leaderboard.
 

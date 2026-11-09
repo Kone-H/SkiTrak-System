@@ -1,0 +1,91 @@
+2026-11-08 21:34:14 ========== unattended run of Test 3b (re-run with 128 threads) ==========
+2026-11-08 21:34:14 precheck ingest-1: "serverId":"ingest-1","brokerConnected":true
+2026-11-08 21:34:14 precheck ingest-2: "serverId":"ingest-2","brokerConnected":true
+2026-11-08 21:34:14 precheck ingest-3: "serverId":"ingest-3","brokerConnected":true
+2026-11-08 21:34:14 precheck ingest-4: "serverId":"ingest-4","brokerConnected":true
+2026-11-08 21:34:16 precheck ALB: ingest-1=6 ingest-2=4 ingest-3=5 ingest-4=5 
+2026-11-08 21:34:16 ===== TEST 4inst-1M: 128 threads, 1000000 swipes, failover=yes
+2026-11-08 21:34:19 consumer restarted: {"status":"UP","connected":true,"activeResortConsumers":10,"swipesProcessed":0}
+2026-11-08 21:34:22 system metrics started on 6 hosts
+2026-11-08 21:34:23 monitors started (queue pid 57632, consumer pid 57634)
+2026-11-08 21:34:28 client START: http://skitrak-alb-1282860192.us-west-2.elb.amazonaws.com/ski-servlet 128 1000000
+2026-11-08 21:36:29 FAILOVER: stopping Tomcat on ingest-3
+2026-11-08 21:38:19 FAILOVER: ALB stopped routing to ingest-3
+2026-11-08 21:38:40 FAILOVER: starting Tomcat on ingest-3
+2026-11-08 21:39:22 FAILOVER: ingest-3 is back in rotation
+2026-11-08 22:02:50 client END (exit 0) after 1702 s
+2026-11-08 22:03:07 monitors stopped
+2026-11-08 22:03:20 system metrics fetched
+2026-11-08 22:03:20 --- client:
+Successful:      999993
+Failed:          7
+Retries:         11910  (8938 swipes needed at least one retry)
+Total wall time: 1698235 ms  (warmup 63474 ms + main 1634761 ms)
+Throughput:      588.8 swipes/s
+Reconnections:       2  (Part 3 failover evidence)
+Mean:            207.5 ms
+p99:             742 ms
+2026-11-08 22:03:20 --- swipesByServer:
+    "swipesByServer": {
+        "ingest-1": 257014,
+        "ingest-2": 257020,
+        "ingest-3": 228955,
+        "ingest-4": 257004
+    }
+}
+2026-11-08 22:03:20 --- resort 7 (client vs consumer):
+  resort 7 (96091 swipes aggregated): #1 skier 70899=1940ft #2 skier 53587=1840ft #3 skier 46265=1775ft
+{"resortID":"7","dayID":"1","swipesAggregated":99940,"top":[{"rank":1,"skierID":"70899","vertical":1940},{"rank":2,"skierID":"53587","vertical":1840},{"rank":3,"skierID":"46265","vertical"
+2026-11-08 22:03:20 ========== comparison ==========
+===== 1inst
+Peak queue depth  : 213
+  Avg producer    : 651.0 msg/s (publish)
+  Avg consumer    : 647.4 msg/s (ack)
+Avg lag           : 3.9 ms (mean of 79 non-empty 10 s windows)
+Max lag           : 370 ms
+===== 2inst
+Threads:         32 warmup, then 128 main
+Successful:      500000
+Failed:          0
+Retries:         69  (69 swipes needed at least one retry)
+Total wall time: 994005 ms  (warmup 69197 ms + main 924808 ms)
+Throughput:      503.0 swipes/s
+Reconnections:       0  (Part 3 failover evidence)
+Mean:            239.2 ms
+p99:             1010 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 191)
+  Avg producer    : 503.3 msg/s (publish)
+  Avg consumer    : 503.2 msg/s (ack)
+Avg lag           : 3.0 ms (mean of 99 non-empty 10 s windows)
+Max lag           : 164 ms
+===== 4inst
+Threads:         32 warmup, then 128 main
+Successful:      500000
+Failed:          0
+Retries:         0  (0 swipes needed at least one retry)
+Total wall time: 529730 ms  (warmup 57167 ms + main 472563 ms)
+Throughput:      943.9 swipes/s
+Reconnections:       0  (Part 3 failover evidence)
+Mean:            124.0 ms
+p99:             282 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 229)
+  Avg producer    : 934.6 msg/s (publish)
+  Avg consumer    : 934.6 msg/s (ack)
+Avg lag           : 3.4 ms (mean of 54 non-empty 10 s windows)
+Max lag           : 193 ms
+===== 4inst-1M
+Threads:         32 warmup, then 128 main
+Successful:      999993
+Failed:          7
+Retries:         11910  (8938 swipes needed at least one retry)
+Total wall time: 1698235 ms  (warmup 63474 ms + main 1634761 ms)
+Throughput:      588.8 swipes/s
+Reconnections:       2  (Part 3 failover evidence)
+Mean:            207.5 ms
+p99:             742 ms
+Peak queue depth  : 0 ready  (peak unacked/in-flight 173)
+  Avg producer    : 586.6 msg/s (publish)
+  Avg consumer    : 584.8 msg/s (ack)
+Avg lag           : 2.6 ms (mean of 170 non-empty 10 s windows)
+Max lag           : 186 ms
+2026-11-08 22:03:20 ========== ALL DONE ==========
