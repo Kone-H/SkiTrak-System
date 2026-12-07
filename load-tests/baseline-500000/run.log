@@ -1,0 +1,55 @@
+[11:00:52] baseline: 500000 swipes, 128 client threads -> /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/baseline-500000-20261207_110052
+[11:00:52] build client-v3
+[ingest 52.34.7.210] tomcat already up
+[ingest 54.218.93.164] tomcat already up
+[ingest 16.146.90.34] tomcat already up
+[ingest 18.237.183.38] tomcat already up
+[11:00:57] waiting for the ALB to see healthy targets
+[11:00:57] ALB healthy
+[11:00:57] consumer config: batch=500 flush=500ms prefetch=200
+[11:01:00] ConsumerConfig{broker=172.31.35.109:5672, user=skitrak, threads=4 [2..10], prefetch=200, ackBatch=50/100ms, topN=10, broadcastInterval=100ms, dedupeWindow=50000, maxRetries=3, healthPort=8081, dbBatch=500/500ms, dbWriters=4, dbQueueCapacity=100000, aggregators=10 lanes/10000 queue, dbCircuit=5 failures/5000ms open}
+[11:01:00] TRUNCATE lift_rides
+[11:01:20] db_monitor is sampling
+[11:01:20] client start
+[11:10:14] client finished (exit 0), 534 s
+[11:10:14] waiting for the queues and the write-behind buffer to drain
+[11:10:40] AWS CLI not configured - see CLOUDWATCH_TODO.txt for the CloudWatch screenshot window
+==== baseline-500000-20261207_110052 ====
+client: sent 500000, ok 500000, failed 0, throughput 957.8 swipes/s, wall 522048 ms
+POST latency (ms): mean 121.7, median 107, p95 244, p99 324, min 20, max 1266
+DB rows in lift_rides: 500000
+DB write throughput: avg 955.9 rows/s, peak 5-s window 1574.6 rows/s, median window 979.1 rows/s
+queue depth (ready): peak 0, avg -0.0
+write-behind backlog: peak 15, avg 0.3
+aggregator backlog: peak 10, avg 0.2
+ingest->aggregate lag max (ms): peak 368, avg 56.6
+ingest->aggregate lag avg (ms): 5.2
+circuit states seen: ['CLOSED']; DLQ rows 0, failed rows 0
+consumer JVM: cpu avg 15.6% peak 92.3%; RSS start 94 MB, end 357 MB, peak 357 MB
+
+[11:10:40] db_monitor summary:
+==== DB monitor summary (/Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/baseline-500000-20261207_110052/db_monitor.csv) ====
+duration            577 s, 106 rows, 0 failed samples skipped
+QPS (transactions)  avg 14.6   peak 18.0
+inserts/s           avg 874.7
+connections         peak active 1   peak on this DB 45
+                    peak instance-wide 46 of max_connections 79 = 58.2%
+lock waits          peak sessions 0   peak ungranted locks 0   deadlocks 0
+lock wait time      peak single wait 0 ms   peak summed waits 0 ms
+buffer hit ratio    1.0000 (all intervals, weighted by block requests)
+data-file writes    avg 8.2 writes/s   avg 0.06 MB/s (pg_stat_io)
+WAL written         167.0 MB total
+DB size             7.7 -> 74.8 MB (+67.1 MB);  lift_rides 0.0 -> 67.1 MB (+67.1 MB)
+[11:10:40] drawing charts
+charts -> /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/baseline-500000-20261207_110052/charts
+   01_db_write_throughput.png
+   02_backlogs.png
+   03_ingest____aggregate_lag.png
+   04_consumer_jvm.png
+   05_db_queries___inserts.png
+   06_db_connections___locks.png
+   07_db_buffer_cache_hit_ratio.png
+   08_db_disk_i_o___wal.png
+   dashboard.png
+   summary.png
+[11:10:42] done. everything is in /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/baseline-500000-20261207_110052

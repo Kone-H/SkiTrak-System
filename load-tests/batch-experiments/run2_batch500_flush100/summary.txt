@@ -1,0 +1,4 @@
+batch=500 flush=100ms prefetch=200
+client: ok=50000 throughput=677.6/s p99=232ms
+db: rows=50000 write_rate=664.8 rows/s commits=2556 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0

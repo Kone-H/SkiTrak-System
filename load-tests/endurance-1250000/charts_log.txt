@@ -1,0 +1,11 @@
+charts -> /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/endurance-1250000-20261207_124104/charts
+   01_db_write_throughput.png
+   02_backlogs.png
+   03_ingest____aggregate_lag.png
+   04_consumer_jvm.png
+   05_db_queries___inserts.png
+   06_db_connections___locks.png
+   07_db_buffer_cache_hit_ratio.png
+   08_db_disk_i_o___wal.png
+   dashboard.png
+   summary.png

@@ -1,0 +1,6 @@
+The AWS CLI has no valid credentials, so RDS CPU and memory were not downloaded.
+CloudWatch keeps them, so NO RERUN is needed. Screenshot them for this window:
+  RDS -> Databases -> skitrak-db -> Monitoring
+  metrics: CPUUtilization, FreeableMemory (also WriteIOPS, DatabaseConnections)
+  time range (UTC): 2026-12-07T19:28:16Z  ->  2026-12-07T19:45:12Z
+  time range (local): 2026-12-07 11:28:16  ->  2026-12-07 11:45:15

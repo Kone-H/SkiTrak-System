@@ -1,0 +1,355 @@
+
+===== Overall (all 50000 swipes) =====
+Threads:         32 warmup, then 128 main
+Successful:      50000
+Failed:          0
+Retries:         0  (0 swipes needed at least one retry)
+Total wall time: 66390 ms  (warmup 51781 ms + main 14609 ms)
+Throughput:      753.1 swipes/s
+
+===== Subscribe Path (WebSocket leaderboard) =====
+Subscribers:         10
+Last leaderboard received per resort (top 3):
+  resort 1 (4949 swipes aggregated): #1 skier 84003=925ft #2 skier 17184=720ft #3 skier 93589=715ft
+  resort 2 (4663 swipes aggregated): #1 skier 82781=950ft #2 skier 83467=745ft #3 skier 36169=730ft
+  resort 3 (4017 swipes aggregated): #1 skier 85714=770ft #2 skier 271=760ft #3 skier 87182=745ft
+  resort 4 (4714 swipes aggregated): #1 skier 88361=890ft #2 skier 90392=760ft #3 skier 11498=745ft
+  resort 5 (4903 swipes aggregated): #1 skier 44562=980ft #2 skier 75938=730ft #3 skier 87836=725ft
+  resort 6 (4297 swipes aggregated): #1 skier 86325=715ft #2 skier 63475=700ft #3 skier 65574=695ft
+  resort 7 (4892 swipes aggregated): #1 skier 20709=730ft #2 skier 71212=720ft #3 skier 91511=715ft
+  resort 8 (4662 swipes aggregated): #1 skier 64726=760ft #2 skier 76606=730ft #3 skier 82104=705ft
+  resort 9 (4283 swipes aggregated): #1 skier 39918=755ft #2 skier 41545=725ft #3 skier 90185=700ft
+  resort 10 (4734 swipes aggregated): #1 skier 20178=760ft #2 skier 27063=760ft #3 skier 15954=755ft
+Total updates:       523
+Reconnections:       0  (Part 3 failover evidence)
+Push latency (receive time - serverTimestamp; includes clock skew):
+  mean=-59.6 ms, median=-61 ms, p95=-50 ms, p99=-39 ms
+
+===== Ingest Latency (measured per swipe) =====
+Swipes measured: 50000
+Mean:            69.5 ms
+Median:          54 ms
+p95:             159 ms
+p99:             203 ms
+Min:             21 ms
+Max:             268 ms
+  persisted swipes in DB: 50000  (waited 233 ms)
+  persisted swipes in DB: 50000  (waited 2471 ms)
+
+===== Metrics API (GET http://skitrak-alb-1574441579.us-west-2.elb.amazonaws.com/ski-servlet/metrics) =====
+HTTP status: 200
+{
+  "generatedAt": "2026-12-07T09:04:31.487479Z",
+  "parameters": {
+    "skierId": 37755,
+    "resortId": 1,
+    "dayId": 1,
+    "topN": 10,
+    "startTime": "2026-12-07T08:04:31.296202Z",
+    "endTime": "2026-12-07T09:04:31.296202Z"
+  },
+  "core": {
+    "skierStats": {
+      "result": {
+        "skierId": 37755,
+        "totalRuns": 5,
+        "totalVertical": 1440,
+        "perResortDay": [
+          {
+            "resortID": 2,
+            "dayID": 1,
+            "runs": 1,
+            "vertical": 290,
+            "favoriteLift": 15
+          },
+          {
+            "resortID": 5,
+            "dayID": 1,
+            "runs": 1,
+            "vertical": 220,
+            "favoriteLift": 8
+          },
+          {
+            "resortID": 7,
+            "dayID": 1,
+            "runs": 1,
+            "vertical": 355,
+            "favoriteLift": 13
+          },
+          {
+            "resortID": 8,
+            "dayID": 1,
+            "runs": 1,
+            "vertical": 300,
+            "favoriteLift": 10
+          },
+          {
+            "resortID": 10,
+            "dayID": 1,
+            "runs": 1,
+            "vertical": 275,
+            "favoriteLift": 20
+          }
+        ]
+      },
+      "latencyMs": 1.8
+    },
+    "resortLeaderboard": {
+      "result": [
+        {
+          "skier_id": 84003,
+          "vertical": 925,
+          "runs": 4
+        },
+        {
+          "skier_id": 17184,
+          "vertical": 720,
+          "runs": 2
+        },
+        {
+          "skier_id": 93589,
+          "vertical": 715,
+          "runs": 2
+        },
+        {
+          "skier_id": 72190,
+          "vertical": 700,
+          "runs": 2
+        },
+        {
+          "skier_id": 16238,
+          "vertical": 680,
+          "runs": 2
+        },
+        {
+          "skier_id": 49918,
+          "vertical": 665,
+          "runs": 2
+        },
+        {
+          "skier_id": 98471,
+          "vertical": 650,
+          "runs": 2
+        },
+        {
+          "skier_id": 36854,
+          "vertical": 645,
+          "runs": 2
+        },
+        {
+          "skier_id": 86121,
+          "vertical": 635,
+          "runs": 2
+        },
+        {
+          "skier_id": 14330,
+          "vertical": 620,
+          "runs": 2
+        }
+      ],
+      "latencyMs": 8.6
+    },
+    "skierResorts": {
+      "result": [
+        {
+          "resort_id": 10,
+          "last_day": 1,
+          "last_activity": "2026-12-07T09:04:13.439694Z"
+        },
+        {
+          "resort_id": 5,
+          "last_day": 1,
+          "last_activity": "2026-12-07T09:04:09.937139Z"
+        },
+        {
+          "resort_id": 8,
+          "last_day": 1,
+          "last_activity": "2026-12-07T09:03:58.140061Z"
+        },
+        {
+          "resort_id": 7,
+          "last_day": 1,
+          "last_activity": "2026-12-07T09:03:42.745447Z"
+        },
+        {
+          "resort_id": 2,
+          "last_day": 1,
+          "last_activity": "2026-12-07T09:03:33.692728Z"
+        }
+      ],
+      "latencyMs": 3.0
+    },
+    "activeSkiers": {
+      "result": 39372,
+      "latencyMs": 29.9
+    }
+  },
+  "analytics": {
+    "mostActiveSkiers": {
+      "result": [
+        {
+          "skier_id": 37755,
+          "vertical": 1440,
+          "runs": 5
+        },
+        {
+          "skier_id": 53220,
+          "vertical": 1395,
+          "runs": 5
+        },
+        {
+          "skier_id": 65574,
+          "vertical": 1390,
+          "runs": 5
+        },
+        {
+          "skier_id": 81169,
+          "vertical": 1350,
+          "runs": 4
+        },
+        {
+          "skier_id": 99110,
+          "vertical": 1330,
+          "runs": 4
+        },
+        {
+          "skier_id": 21707,
+          "vertical": 1320,
+          "runs": 5
+        },
+        {
+          "skier_id": 27259,
+          "vertical": 1295,
+          "runs": 4
+        },
+        {
+          "skier_id": 19835,
+          "vertical": 1290,
+          "runs": 4
+        },
+        {
+          "skier_id": 63435,
+          "vertical": 1285,
+          "runs": 5
+        },
+        {
+          "skier_id": 85947,
+          "vertical": 1270,
+          "runs": 5
+        }
+      ],
+      "latencyMs": 37.8
+    },
+    "swipesPerMinute": {
+      "result": [
+        {
+          "minute": "2026-12-07T09:03:00Z",
+          "swipes": 24867,
+          "swipes_per_second": 414.5
+        },
+        {
+          "minute": "2026-12-07T09:04:00Z",
+          "swipes": 25133,
+          "swipes_per_second": 418.9
+        }
+      ],
+      "latencyMs": 19.5
+    },
+    "mostActiveResorts": {
+      "result": [
+        {
+          "resort_id": 3,
+          "swipes": 5129,
+          "skiers": 5008,
+          "vertical": 1151180
+        },
+        {
+          "resort_id": 1,
+          "swipes": 5092,
+          "skiers": 4971,
+          "vertical": 1117375
+        },
+        {
+          "resort_id": 9,
+          "swipes": 5080,
+          "skiers": 4963,
+          "vertical": 1137925
+        },
+        {
+          "resort_id": 5,
+          "swipes": 5055,
+          "skiers": 4919,
+          "vertical": 1135960
+        },
+        {
+          "resort_id": 8,
+          "swipes": 4995,
+          "skiers": 4873,
+          "vertical": 1117450
+        },
+        {
+          "resort_id": 7,
+          "swipes": 4968,
+          "skiers": 4842,
+          "vertical": 1108690
+        },
+        {
+          "resort_id": 6,
+          "swipes": 4960,
+          "skiers": 4836,
+          "vertical": 1101780
+        },
+        {
+          "resort_id": 4,
+          "swipes": 4955,
+          "skiers": 4824,
+          "vertical": 1103465
+        },
+        {
+          "resort_id": 10,
+          "swipes": 4944,
+          "skiers": 4840,
+          "vertical": 1095725
+        },
+        {
+          "resort_id": 2,
+          "swipes": 4822,
+          "skiers": 4690,
+          "vertical": 1081025
+        }
+      ],
+      "latencyMs": 45.1
+    },
+    "participationPattern": {
+      "result": [
+        {
+          "runs": 1,
+          "skiers": 30409,
+          "avg_resorts": 1.00
+        },
+        {
+          "runs": 2,
+          "skiers": 7500,
+          "avg_resorts": 1.90
+        },
+        {
+          "runs": 3,
+          "skiers": 1282,
+          "avg_resorts": 2.72
+        },
+        {
+          "runs": 4,
+          "skiers": 160,
+          "avg_resorts": 3.36
+        },
+        {
+          "runs": 5,
+          "skiers": 21,
+          "avg_resorts": 4.19
+        }
+      ],
+      "latencyMs": 40.4
+    }
+  }
+}
+Saved to: /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/metrics_50000swipes_20261207_010431.json

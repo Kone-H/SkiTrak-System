@@ -1,0 +1,54 @@
+results -> /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/batch-experiments-20261207_005952
+[00:59:52] build client-v3
+[00:59:54] check RDS access
+[00:59:55] check ALB
+
+[00:59:55] ================ run 1/5: batch=100 flush=100ms prefetch=200
+[00:59:59] client: 50000 swipes, 128 threads
+[01:01:19] client finished (exit 0)
+[01:01:31] batch=100 flush=100ms prefetch=200
+client: ok=50000 throughput=685.9/s p99=299ms
+db: rows=50000 write_rate=661.0 rows/s commits=2525 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0
+
+[01:01:31] ================ run 2/5: batch=500 flush=100ms prefetch=200
+[01:01:41] client: 50000 swipes, 128 threads
+[01:03:02] client finished (exit 0)
+[01:03:14] batch=500 flush=100ms prefetch=200
+client: ok=50000 throughput=677.6/s p99=232ms
+db: rows=50000 write_rate=664.8 rows/s commits=2556 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0
+
+[01:03:14] ================ run 3/5: batch=500 flush=500ms prefetch=200
+[01:03:18] client: 50000 swipes, 128 threads
+[01:04:31] client finished (exit 0)
+[01:04:44] batch=500 flush=500ms prefetch=200
+client: ok=50000 throughput=753.1/s p99=203ms
+db: rows=50000 write_rate=701.0 rows/s commits=1041 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0
+
+[01:04:44] ================ run 4/5: batch=1000 flush=500ms prefetch=400
+[01:04:47] client: 50000 swipes, 128 threads
+[01:06:04] client finished (exit 0)
+[01:06:16] batch=1000 flush=500ms prefetch=400
+client: ok=50000 throughput=713.7/s p99=317ms
+db: rows=50000 write_rate=688.3 rows/s commits=1102 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0
+
+[01:06:16] ================ run 5/5: batch=5000 flush=1000ms prefetch=2000
+[01:06:21] client: 50000 swipes, 128 threads
+[01:07:37] client finished (exit 0)
+[01:07:49] batch=5000 flush=1000ms prefetch=2000
+client: ok=50000 throughput=727.1/s p99=381ms
+db: rows=50000 write_rate=706.2 rows/s commits=586 cache_hit=100.00%
+max queue depth=0 max dbPending=0 dbDLQ=0
+[01:07:49] restore the default consumer config (batch 500, flush 500 ms, prefetch 200)
+
+[01:07:51] all runs done. comparison:
+run  batch  flush_ms  prefetch  swipes_ok  client_throughput  client_p99_ms  db_rows  db_write_rows_per_s  max_queue_depth  max_db_pending  db_dlq  commits  cache_hit_pct
+1    100    100       200       50000      685.9              299            50000    661.0                0                0               0       2525     100.00
+2    500    100       200       50000      677.6              232            50000    664.8                0                0               0       2556     100.00
+3    500    500       200       50000      753.1              203            50000    701.0                0                0               0       1041     100.00
+4    1000   500       400       50000      713.7              317            50000    688.3                0                0               0       1102     100.00
+5    5000   1000      2000      50000      727.1              381            50000    706.2                0                0               0       586      100.00
+[01:07:51] everything is in /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/batch-experiments-20261207_005952

@@ -1,0 +1,5 @@
+2026-12-07 12:41:14 sampling skitrak on skitrak-db.co97ubdfjclp.us-west-2.rds.amazonaws.com every 5s via ec2-user@54.213.80.100, max_connections=79 -> /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/endurance-1250000-20261207_124104/db_monitor.csv (Ctrl-C to stop)
+ERROR:  canceling statement due to statement timeout
+2026-12-07 12:59:48 sample failed (see /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/endurance-1250000-20261207_124104/db_monitor.log) - skipped, continuing
+ERROR:  canceling statement due to statement timeout
+2026-12-07 13:01:02 sample failed (see /Users/kone_file/Desktop/6650/SkiTrak-System/load-tests/endurance-1250000-20261207_124104/db_monitor.log) - skipped, continuing

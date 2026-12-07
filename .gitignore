@@ -13,3 +13,5 @@ target/
 
 # Classpath file created by README Section 6.5
 cp.txt
+__pycache__/
+*.bak
